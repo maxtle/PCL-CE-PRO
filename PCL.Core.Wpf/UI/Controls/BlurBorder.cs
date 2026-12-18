@@ -1,4 +1,4 @@
-using PCL.Core.UI.Effects;
+﻿using PCL.Core.UI.Effects;
 using System;
 using System.Collections.Generic;
 using System.Windows;
@@ -340,11 +340,29 @@ public class BlurBorder : Border
     }
 
     /// <summary>
-    ///     创建优化的模糊效果实例
+    ///     创建模糊效果实例。
     /// </summary>
+    /// <remarks>
+    ///     PCL-CE PRO：默认统一走 WPF 原生 BlurEffect，由 D3D 在 GPU 上完成模糊，
+    ///     不再在中/大半径时回退到 CPU 逐像素采样（旧实现的 SampleBlurProcessor）。
+    ///     WPF 的 BlurEffect 在大半径下本身开销也不低，因此对半径做了上限约束——
+    ///     磨砂视觉上半径超过 40 后差异已不明显，继续增大只会增加填充率消耗。
+    ///     若显卡驱动异常导致显示错误，可在配置中关闭 UiFrostedUseGpu 回退旧实现。
+    /// </remarks>
     private Effect CreateOptimizedBlurEffect()
     {
-        // 根据模糊半径和采样率智能选择算法
+        if (UseGpuBlur())
+        {
+            const double maxGpuRadius = 40.0;
+            return new BlurEffect
+            {
+                Radius = Math.Min(BlurRadius, maxGpuRadius),
+                KernelType = BlurKernelType,
+                RenderingBias = RenderingBias.Performance
+            };
+        }
+
+        // 以下为旧的 CPU 实现，仅在关闭 GPU 渲染时使用
         if (BlurRadius <= 2.0 || BlurSamplingRate >= 0.95)
         {
             // 小半径或高采样率：使用原生 BlurEffect 获得最佳质量
@@ -371,6 +389,19 @@ public class BlurBorder : Border
         adaptiveBlur.RenderingBias = BlurRenderingBias;
         adaptiveBlur.KernelType = BlurKernelType;
         return adaptiveBlur.GetEffectInstance();
+    }
+
+    /// <summary>读取配置决定是否使用 GPU 模糊；配置不可用时默认开启 GPU。</summary>
+    private static bool UseGpuBlur()
+    {
+        try
+        {
+            return PCL.Core.App.Config.Preference.Blur.FrostedUseGpu;
+        }
+        catch
+        {
+            return true;
+        }
     }
 
     private static void OnRenderPropertyChanged(

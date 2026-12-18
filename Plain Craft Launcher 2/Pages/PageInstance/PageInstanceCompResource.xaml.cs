@@ -1,4 +1,4 @@
-using Microsoft.VisualBasic.FileIO;
+﻿using Microsoft.VisualBasic.FileIO;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.Logging;
@@ -878,10 +878,49 @@ public partial class PageInstanceCompResource : IRefreshable, IPageView, ILocalM
 
         Common.Log($"[ModCheck] 检查完成：{issues.Count} 个问题");
 
-        DialogCompat.ShowMessageBox(
-            report,
-            Lang.Text("Instance.Resource.CheckMods.Result.Title"),
-            Lang.Text("Common.Action.Confirm"));
+        // 有问题的检查结果提供「打开模组文件夹」，让用户能直接去处理
+        if (issues.Count == 0)
+        {
+            DialogCompat.ShowMessageBox(
+                report,
+                Lang.Text("Instance.Resource.CheckMods.Result.Title"),
+                Lang.Text("Common.Action.Confirm"));
+            return;
+        }
+
+        var choice = DialogService.Instance.Show(new TextDialogRequest
+        {
+            Title = Lang.Text("Instance.Resource.CheckMods.Result.Title"),
+            Content = report,
+            Buttons = DialogButtons.From(
+                DialogButton.Create(Lang.Text("Instance.Resource.CheckMods.OpenFolder")),
+                DialogButton.Create(Lang.Text("Common.Action.Confirm"))),
+            ForceWait = true
+        }).Result?.Button;
+
+        if (choice != 1)
+            return;
+
+        try
+        {
+            var folder = CurrentFolderPath;
+            if (string.IsNullOrEmpty(folder))
+            {
+                var instance = PageInstanceLeft.McInstance;
+                folder = instance.PathIndie +
+                         (instance.Info.HasLabyMod
+                             ? Path.Combine("labymod-neo", "fabric", instance.Info.VanillaName)
+                             : "") +
+                         LocalComp.GetPathNameByCompType(_vm.CompType) + @"\";
+            }
+
+            if (Directory.Exists(folder))
+                Common.OpenExplorer(folder);
+        }
+        catch (Exception ex)
+        {
+            Common.Log(ex, "打开模组文件夹失败");
+        }
     }
 
     private void BtnHintBack_Click(object sender, EventArgs e)

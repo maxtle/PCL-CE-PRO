@@ -1038,6 +1038,7 @@
     <sys:String x:Key="Instance.Resource.CancelSelection">Cancel</sys:String>
     <sys:String x:Key="Instance.Resource.CheckMods">Check mods</sys:String>
     <sys:String x:Key="Instance.Resource.CheckMods.ToolTip">Quickly check mod version requirements, duplicates, missing dependencies, etc.&#xA;Results are for reference only and may be inaccurate due to incorrect information in some mods.</sys:String>
+    <sys:String x:Key="Instance.Resource.CheckMods.OpenFolder">Open mods folder</sys:String>
     <sys:String x:Key="Instance.Resource.Datapack.DownloadNew">Download new data packs</sys:String>
     <sys:String x:Key="Instance.Resource.Datapack.Empty.Description">You can install data packs from previously downloaded files.&#xA;Data packs need to be placed in the save's datapacks folder to take effect.</sys:String>
     <sys:String x:Key="Instance.Resource.Datapack.Empty.Title">No data packs installed</sys:String>
@@ -2874,6 +2875,7 @@
     <sys:String x:Key="Setup.Left.Item.Misc">Miscellaneous</sys:String>
     <sys:String x:Key="Setup.Left.Item.Ui">Personalisation</sys:String>
     <sys:String x:Key="Setup.Left.Item.Update">Details</sys:String>
+    <sys:String x:Key="Setup.Left.Search">Search settings</sys:String>
 
     <!-- Setup.Log -->
 
@@ -3200,12 +3202,18 @@
     <sys:String x:Key="Setup.Details.Version.StartupCount">Launch Count</sys:String>
     <sys:String x:Key="Setup.Details.Version.Title">Version Information</sys:String>
     <sys:String x:Key="Setup.Details.Version.Unknown">Unknown</sys:String>
+    <sys:String x:Key="Setup.Details.Version.Copy">Copy environment info</sys:String>
+    <sys:String x:Key="Setup.Details.Version.AnalyzeLog">Analyse latest log</sys:String>
+    <sys:String x:Key="Setup.Details.Version.AnalyzeLog.Title">Log analysis</sys:String>
+    <sys:String x:Key="Setup.Details.Version.AnalyzeLog.None">No known error patterns were found in the latest log.&#xA;&#xA;If the game still fails to start, try the mod conflict checker or submit the log to the project Issues.</sys:String>
+    <sys:String x:Key="Setup.Details.Version.AnalyzeLog.Result">Likely cause: {0}&#xA;&#xA;Suggestion: {1}&#xA;&#xA;Related log:/n{2}</sys:String>
     <sys:String x:Key="Setup.Details.Update.Title">Check for Updates</sys:String>
     <sys:String x:Key="Setup.Details.Update.Desc">Fetch the latest version info from the project GitHub repository. Updates are downloaded manually and never replace the current build automatically.</sys:String>
     <sys:String x:Key="Setup.Details.Update.Check">Check for Updates</sys:String>
     <sys:String x:Key="Setup.Details.Update.OpenReleases">Download</sys:String>
     <sys:String x:Key="Setup.Details.Update.Checking">Checking…</sys:String>
     <sys:String x:Key="Setup.Details.Update.Latest">You are up to date</sys:String>
+    <sys:String x:Key="Setup.Details.Update.LocalNewer">Running local build {0}; latest published is {1} (local is newer)</sys:String>
     <sys:String x:Key="Setup.Details.Update.Failed">Check failed. Please check your network and retry.</sys:String>
     <sys:String x:Key="Setup.Details.Update.Available">New version available: {0}</sys:String>
     <sys:String x:Key="Setup.Details.Update.Apply">Update now</sys:String>
@@ -3656,4 +3664,8 @@
     <sys:String x:Key="Tools.MemoryOptimize.Auto.Minutes">{0} min</sys:String>
     <sys:String x:Key="Tools.MemoryOptimize.Auto.LastClean">Last automatic cleanup: {0}</sys:String>
     <sys:String x:Key="Tools.MemoryOptimize.Auto.NeverCleaned">No automatic cleanup has run yet. It runs once conditions are met and the user is idle.</sys:String>
+    <sys:String x:Key="Tools.MemoryOptimize.Auto.CleanNow">Clean now</sys:String>
+    <sys:String x:Key="Download.Advice.Next">Installed. Select this version on the home screen and press Start.</sys:String>
+    <sys:String x:Key="Download.Advice.Retry">Tip: check your network and retry, or switch download source in Settings.</sys:String>
+    <sys:String x:Key="Download.Advice.LogHint">Likely cause: {0}\nSuggestion: {1}</sys:String>
 </ResourceDictionary>

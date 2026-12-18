@@ -1079,6 +1079,7 @@
     <sys:String x:Key="Instance.Resource.CheckMods.ToolTip">快速检查模组的前置缺失、重复、模组主动声明的冲突等问题。&#xA;结果仅供参考，由于部分模组标注的信息有误，可能并不准确。</sys:String>
     <sys:String x:Key="Instance.Resource.CheckMods.Empty">没有已加载的模组可检查</sys:String>
     <sys:String x:Key="Instance.Resource.CheckMods.Result.Title">模组检查结果</sys:String>
+    <sys:String x:Key="Instance.Resource.CheckMods.OpenFolder">打开模组文件夹</sys:String>
     <sys:String x:Key="Instance.Resource.Datapack.DownloadNew">下载新数据包</sys:String>
     <sys:String x:Key="Instance.Resource.Datapack.Empty.Description">你可以从已经下载好的文件安装数据包。&#xA;数据包需要放置在存档的 datapacks 文件夹中才能生效。</sys:String>
     <sys:String x:Key="Instance.Resource.Datapack.Empty.Title">尚未安装数据包</sys:String>
@@ -2980,6 +2981,7 @@
     <sys:String x:Key="Setup.Left.Item.Misc">杂项</sys:String>
     <sys:String x:Key="Setup.Left.Item.Ui">个性化</sys:String>
     <sys:String x:Key="Setup.Left.Item.Update">详情</sys:String>
+    <sys:String x:Key="Setup.Left.Search">搜索设置项</sys:String>
 
     <!-- Setup.Log -->
 
@@ -3339,12 +3341,18 @@
     <sys:String x:Key="Setup.Details.Version.StartupCount">启动次数</sys:String>
     <sys:String x:Key="Setup.Details.Version.Title">版本信息</sys:String>
     <sys:String x:Key="Setup.Details.Version.Unknown">未知</sys:String>
+    <sys:String x:Key="Setup.Details.Version.Copy">复制环境信息</sys:String>
+    <sys:String x:Key="Setup.Details.Version.AnalyzeLog">分析最近日志</sys:String>
+    <sys:String x:Key="Setup.Details.Version.AnalyzeLog.Title">日志分析</sys:String>
+    <sys:String x:Key="Setup.Details.Version.AnalyzeLog.None">最近一次日志里没有找到已知的错误特征。&#xA;&#xA;如果游戏仍然无法启动，可以：&#xA;· 用模组页的「检查模组」排查冲突&#xA;· 在「设置 → 关注」里查看崩溃报告&#xA;· 把日志提交到项目仓库的 Issues</sys:String>
+    <sys:String x:Key="Setup.Details.Version.AnalyzeLog.Result">可能的原因：{0}&#xA;&#xA;建议：{1}&#xA;&#xA;相关日志：&#xA;{2}</sys:String>
     <sys:String x:Key="Setup.Details.Update.Title">检查更新</sys:String>
     <sys:String x:Key="Setup.Details.Update.Desc">从项目的 GitHub 仓库获取最新版本信息。更新为手动下载，不会自动替换当前程序。</sys:String>
     <sys:String x:Key="Setup.Details.Update.Check">检查更新</sys:String>
     <sys:String x:Key="Setup.Details.Update.OpenReleases">前往下载</sys:String>
     <sys:String x:Key="Setup.Details.Update.Checking">正在检查…</sys:String>
     <sys:String x:Key="Setup.Details.Update.Latest">已是最新版本</sys:String>
+    <sys:String x:Key="Setup.Details.Update.LocalNewer">当前为本地构建 {0}，线上最新发布版为 {1}（本地更新）</sys:String>
     <sys:String x:Key="Setup.Details.Update.Failed">检查失败，请检查网络后重试</sys:String>
     <sys:String x:Key="Setup.Details.Update.Available">发现新版本 {0}</sys:String>
     <sys:String x:Key="Setup.Details.Update.Apply">立即更新</sys:String>
@@ -3479,6 +3487,7 @@
     <sys:String x:Key="Tools.MemoryOptimize.Auto.Minutes">{0} 分钟</sys:String>
     <sys:String x:Key="Tools.MemoryOptimize.Auto.LastClean">上次自动清理：{0}</sys:String>
     <sys:String x:Key="Tools.MemoryOptimize.Auto.NeverCleaned">尚未触发过自动清理。条件满足且用户空闲时会自动执行。</sys:String>
+    <sys:String x:Key="Tools.MemoryOptimize.Auto.CleanNow">立即清理一次</sys:String>
 
     <!-- Tools.GameLink -->
 
@@ -3789,4 +3798,7 @@
     <sys:String x:Key="Watcher.WindowLoaded">Minecraft 窗口已加载：{0}（{1}）</sys:String>
     <sys:String x:Key="Watcher.WindowMaximized">已最大化 Minecraft 窗口：{0}</sys:String>
 
+    <sys:String x:Key="Download.Advice.Next">安装完成，可在主界面选择该版本点击「启动」</sys:String>
+    <sys:String x:Key="Download.Advice.Retry">建议：检查网络后重试，或到「设置 → 游戏 → 下载源」切换其他源</sys:String>
+    <sys:String x:Key="Download.Advice.LogHint">可能原因：{0}\n建议：{1}</sys:String>
 </ResourceDictionary>

@@ -375,4 +375,35 @@ public partial class PageSetupLeft : IPageView
     }
 
     #endregion
+    #region 设置项搜索
+
+    /// <summary>
+    ///     按标题关键词过滤左侧设置项。
+    ///     只改变可见性，不修改条目本身，清空搜索即可恢复。
+    /// </summary>
+    private void TextSearch_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        var keyword = TextSearch.Text.Trim();
+
+        MyListItem[] items =
+        [
+            ItemLaunch, ItemJava, ItemGameManage, ItemGameLink,
+            ItemUI, ItemLauncherMisc, ItemLauncherLanguage,
+            ItemUpdate, ItemLog, ItemFeedback, ItemAbout
+        ];
+
+        foreach (var item in items)
+        {
+            if (item is null) continue;
+
+            var visible = string.IsNullOrEmpty(keyword)
+                          || (item.Title ?? "").Contains(keyword, StringComparison.OrdinalIgnoreCase)
+                          || (item.Tag?.ToString() ?? "") == keyword;
+
+            item.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+        }
+    }
+
+    #endregion
+
 }

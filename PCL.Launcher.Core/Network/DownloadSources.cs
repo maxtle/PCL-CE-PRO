@@ -1,3 +1,6 @@
+﻿using System.Diagnostics;
+using System.Net.Http;
+
 namespace PCL;
 
 /// <summary>下载源排序与镜像地址生成，供业务模块共享。</summary>
@@ -62,4 +65,66 @@ public static class DownloadSources
                         "https://bmclapi2.bangbang93.com/assets")
             ]);
     }
+    /// <summary>
+    ///     后台探测官方源与镜像源的响应速度，决定下载时优先哪一个。
+    /// </summary>
+    /// <remarks>
+    ///     <para>
+    ///         上游的做法是在加载版本列表时判断官方源「4 秒内是否可达」，但「可达」不等于「传得快」：
+    ///         国内网络常见官方源握手很快、传输很慢，导致误判为优先后下载缓慢。
+    ///     </para>
+    ///     <para>
+    ///         这里改为实际请求一个已知的小文件并计时：只有官方源明显更快（低于镜像的 60%）
+    ///         才把官方设为优先，否则维持镜像优先。整个过程在后台异步执行，不影响启动速度。
+    ///     </para>
+    /// </remarks>
+    public static async Task ProbeAsync(CancellationToken token = default)
+    {
+        const string official = "https://launchermeta.mojang.com/mc/game/version_manifest.json";
+        const string mirror = "https://bmclapi2.bangbang93.com/mc/game/version_manifest.json";
+
+        var officialMs = await _MeasureAsync(official, token).ConfigureAwait(false);
+        var mirrorMs = await _MeasureAsync(mirror, token).ConfigureAwait(false);
+
+        if (officialMs <= 0 || mirrorMs <= 0)
+        {
+            // 任一源不可达时保持镜像优先
+            PreferMojang = false;
+            LauncherCommon.Log($"[Download] 源测速：官方 {officialMs}ms / 镜像 {mirrorMs}ms（信息不足，维持镜像优先）");
+            return;
+        }
+
+        var preferOfficial = officialMs < mirrorMs * 0.6;
+        PreferMojang = preferOfficial;
+
+        LauncherCommon.Log(
+            $"[Download] 源测速：官方 {officialMs}ms / 镜像 {mirrorMs}ms → " +
+            (preferOfficial ? "优先官方源" : "优先镜像源"));
+    }
+
+    /// <summary>测量请求到收到响应头的时间（毫秒），失败返回 -1。</summary>
+    private static async Task<long> _MeasureAsync(string url, CancellationToken token)
+    {
+        try
+        {
+            using var client = new HttpClient(new HttpClientHandler { AllowAutoRedirect = true })
+            {
+                Timeout = TimeSpan.FromSeconds(8)
+            };
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("PCL-CE-PRO/probe");
+
+            var watch = Stopwatch.StartNew();
+            using var response = await client
+                .GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token)
+                .ConfigureAwait(false);
+            watch.Stop();
+
+            return response.IsSuccessStatusCode ? watch.ElapsedMilliseconds : -1;
+        }
+        catch
+        {
+            return -1;
+        }
+    }
+
 }

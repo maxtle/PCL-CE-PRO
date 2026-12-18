@@ -1,4 +1,4 @@
-using PCL.Core.App.Configuration;
+﻿using PCL.Core.App.Configuration;
 
 namespace PCL.Core.App;
 
@@ -72,7 +72,7 @@ public static partial class Config
     {
         // 保留原配置键，升级后仍沿用用户已设置的数值（值 + 1 为连接上限）。
         [ConfigItem<int>("ToolDownloadThread", 63)] public partial int ThreadLimit { get; set; }
-        [ConfigItem<int>("ToolDownloadFileConnection", 7)] public partial int FileConnectionLimit { get; set; }
+        [ConfigItem<int>("ToolDownloadFileConnection", 15)] public partial int FileConnectionLimit { get; set; }
         [ConfigItem<int>("ToolDownloadSpeed", 42)] public partial int SpeedLimit { get; set; }
         [ConfigItem<DownloadHttpMode>("ToolDownloadHttpMode", DownloadHttpMode.Auto)] public partial DownloadHttpMode HttpMode { get; set; }
         [ConfigItem<int>("ToolDownloadSource", 1)] public partial int FileSource { get; set; }
@@ -401,6 +401,13 @@ public static partial class Config
             /// 磨砂玻璃强度。0 = 轻，1 = 标准，2 = 强。
             /// </summary>
             [ConfigItem<int>("UiFrostedGlassLevel", 1, ConfigSource.Local)] public partial int FrostedGlassLevel { get; set; }
+
+            /// <summary>
+            /// 磨砂玻璃是否使用 GPU 渲染（WPF 原生 BlurEffect）。
+            /// 关闭后回退到旧的 CPU 逐像素模糊，用于显卡驱动异常时的排查。
+            /// </summary>
+            [ConfigItem<bool>("UiFrostedUseGpu", true, ConfigSource.Local)]
+            public partial bool FrostedUseGpu { get; set; }
         }
 
         /// <summary>

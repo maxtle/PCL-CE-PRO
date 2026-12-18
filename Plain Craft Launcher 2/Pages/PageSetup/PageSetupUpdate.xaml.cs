@@ -350,8 +350,15 @@ public partial class PageSetupUpdate : IPageView
 
             if (!info.HasUpdate)
             {
-                LabUpdateStatus.Text = Lang.Text("Setup.Details.Update.Latest");
-                Common.Log($"[Update] 已是最新版本（{GitHubUpdater.CurrentTag}）");
+                // 本地比线上新时给出明确提示，避免误以为「检测功能坏了」
+                LabUpdateStatus.Text = info.LocalIsNewer
+                    ? Lang.Text("Setup.Details.Update.LocalNewer",
+                        GitHubUpdater.CurrentTag, info.LatestTag)
+                    : Lang.Text("Setup.Details.Update.Latest");
+
+                Common.Log(info.LocalIsNewer
+                    ? $"[Update] 本地版本 {GitHubUpdater.CurrentTag} 高于线上发布版 {info.LatestTag}"
+                    : $"[Update] 已是最新版本（{GitHubUpdater.CurrentTag}）");
                 return;
             }
 
@@ -437,4 +444,57 @@ public partial class PageSetupUpdate : IPageView
             BtnCheckUpdate.IsEnabled = true;
         }
     }
+    /// <summary>
+    ///     把环境信息拼成便于粘贴的文本，反馈问题时可直接使用。
+    /// </summary>
+    private void BtnCopyEnv_Click(object sender, MouseButtonEventArgs e)
+    {
+        try
+        {
+            var sb = new System.Text.StringBuilder();
+            sb.AppendLine($"PCL-CE PRO {GitHubUpdater.CurrentTag}");
+            sb.AppendLine($"版本号：{LabVersionCode.Text}");
+            sb.AppendLine($"构建分支：{LabVersionBranch.Text}");
+            sb.AppendLine($".NET：{LabDotNetVersion.Text}");
+            sb.AppendLine($"系统：{LabOsVersion.Text}");
+            sb.AppendLine($"架构：{LabArchitecture.Text}");
+            sb.AppendLine($"缩放：{LabScreenDpi.Text}");
+            sb.AppendLine($"程序目录：{LabExePath.Text}");
+            sb.AppendLine($"数据目录：{LabDataPath.Text}");
+            sb.Append($"启动次数：{LabStartupCount.Text}");
+
+            System.Windows.Clipboard.SetText(sb.ToString());
+            LabCopyResult.Text = Lang.Text("Setup.Details.Version.Copy.Done");
+        }
+        catch (Exception ex)
+        {
+            Common.Log(ex, "复制环境信息失败");
+            LabCopyResult.Text = Lang.Text("Setup.Details.Version.Copy.Failed");
+        }
+    }
+
+    /// <summary>
+    ///     分析最近一次日志，用一句话给出结论与建议。
+    /// </summary>
+    private void BtnAnalyzeLog_Click(object sender, MouseButtonEventArgs e)
+    {
+        try
+        {
+            var result = LogAnalyzer.AnalyzeLatest();
+            var content = result is null
+                ? Lang.Text("Setup.Details.Version.AnalyzeLog.None")
+                : Lang.Text("Setup.Details.Version.AnalyzeLog.Result",
+                    result.Cause, result.Advice, result.Evidence);
+
+            DialogCompat.ShowMessageBox(
+                content,
+                Lang.Text("Setup.Details.Version.AnalyzeLog.Title"),
+                Lang.Text("Common.Action.Confirm"));
+        }
+        catch (Exception ex)
+        {
+            Common.Log(ex, "分析日志失败");
+        }
+    }
+
 }

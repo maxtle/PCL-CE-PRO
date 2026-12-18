@@ -8,6 +8,9 @@
     <local:MyScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"
                           Style="{StaticResource ScrollViewerFullMargin}">
         <StackPanel Margin="0,12,0,0" x:Name="PanItem">
+            <local:MyTextBox x:Name="TextSearch" Margin="10,0,10,8" Height="32"
+                             HintText="{loc:Loc Setup.Left.Search}"
+                             TextChanged="TextSearch_TextChanged" />
             <TextBlock Text="{loc:Loc Setup.Left.Category.Game}" Margin="13,5,5,3" Opacity="0.6"
                        FontSize="12" x:Name="TextGameCategory" />
 

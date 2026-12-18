@@ -26,19 +26,19 @@
                                    Margin="0,0,25,10"
                                    Text="{loc:Loc Tools.MemoryOptimize.PhysicalMemory}" />
                         <TextBlock Grid.Row="0" Grid.Column="1" VerticalAlignment="Center"
-                                   Margin="0,0,0,10" x:Name="LabPhysicalMemory" />
+                                   Margin="0,0,0,10" x:Name="LabPhysicalMemory" FontWeight="SemiBold" />
 
                         <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center"
                                    Margin="0,0,25,10"
                                    Text="{loc:Loc Tools.MemoryOptimize.LauncherMemory}" />
                         <TextBlock Grid.Row="1" Grid.Column="1" VerticalAlignment="Center"
-                                   Margin="0,0,0,10" x:Name="LabLauncherMemory" />
+                                   Margin="0,0,0,10" x:Name="LabLauncherMemory" FontWeight="SemiBold" />
 
                         <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center"
                                    Margin="0,0,25,0"
                                    Text="{loc:Loc Tools.MemoryOptimize.GameMemory}" />
                         <TextBlock Grid.Row="2" Grid.Column="1" VerticalAlignment="Center"
-                                   x:Name="LabGameMemory" TextWrapping="Wrap" />
+                                   x:Name="LabGameMemory" FontWeight="SemiBold" TextWrapping="Wrap" />
                     </Grid>
 
                     <local:MyButton x:Name="BtnOptimize" MinWidth="140" Margin="0,20,0,0"
@@ -46,7 +46,7 @@
                                     Text="{loc:Loc Tools.MemoryOptimize.Optimize}"
                                     Click="BtnOptimize_Click" />
 
-                    <TextBlock x:Name="LabResult" Margin="0,12,0,0" TextWrapping="Wrap" Opacity="0.75" />
+                    <TextBlock x:Name="LabResult" Margin="0,12,0,0" TextWrapping="Wrap" FontWeight="SemiBold" Opacity="0.85" />
                 </StackPanel>
             </local:MyCard>
             <local:MyCard Margin="0,0,0,15" Title="{loc:Loc Tools.MemoryOptimize.Auto.Title}">
@@ -81,7 +81,11 @@
                                               SelectionChanged="ComboInterval_Change" />
                         </StackPanel>
 
-                        <TextBlock x:Name="LabAutoStatus" Margin="0,14,0,0" TextWrapping="Wrap" Opacity="0.7" />
+                        <local:MyButton x:Name="BtnCleanNow" MinWidth="130" Height="32" Padding="13,0"
+                                        Margin="0,14,0,0" HorizontalAlignment="Left"
+                                        Text="{loc:Loc Tools.MemoryOptimize.Auto.CleanNow}"
+                                        Click="BtnCleanNow_Click" />
+                        <TextBlock x:Name="LabAutoStatus" Margin="0,12,0,0" TextWrapping="Wrap" Opacity="0.7" />
                     </StackPanel>
                 </StackPanel>
             </local:MyCard>

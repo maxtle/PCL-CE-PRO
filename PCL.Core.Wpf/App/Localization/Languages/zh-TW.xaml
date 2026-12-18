@@ -1038,6 +1038,7 @@
     <sys:String x:Key="Instance.Resource.CancelSelection">取消選取</sys:String>
     <sys:String x:Key="Instance.Resource.CheckMods">檢查模組</sys:String>
     <sys:String x:Key="Instance.Resource.CheckMods.ToolTip">快速檢查模組的版本要求、重複、前置缺失等問題。&#xA;結果僅供參考，由於部分模組標註的資訊有誤，可能並不準確。</sys:String>
+    <sys:String x:Key="Instance.Resource.CheckMods.OpenFolder">開啟模組資料夾</sys:String>
     <sys:String x:Key="Instance.Resource.Datapack.DownloadNew">下載新資料包</sys:String>
     <sys:String x:Key="Instance.Resource.Datapack.Empty.Description">你可以從已經下載好的檔案安裝資料包。&#xA;資料包需要放置在存檔的 datapacks 資料夾中才能生效。</sys:String>
     <sys:String x:Key="Instance.Resource.Datapack.Empty.Title">尚未安裝資料包</sys:String>
@@ -2874,6 +2875,7 @@
     <sys:String x:Key="Setup.Left.Item.Misc">雜項</sys:String>
     <sys:String x:Key="Setup.Left.Item.Ui">個人化</sys:String>
     <sys:String x:Key="Setup.Left.Item.Update">詳情</sys:String>
+    <sys:String x:Key="Setup.Left.Search">搜尋設定項</sys:String>
 
     <!-- Setup.Log -->
 
@@ -3200,12 +3202,18 @@
     <sys:String x:Key="Setup.Details.Version.StartupCount">啟動次數</sys:String>
     <sys:String x:Key="Setup.Details.Version.Title">版本資訊</sys:String>
     <sys:String x:Key="Setup.Details.Version.Unknown">未知</sys:String>
+    <sys:String x:Key="Setup.Details.Version.Copy">複製環境資訊</sys:String>
+    <sys:String x:Key="Setup.Details.Version.AnalyzeLog">分析最近日誌</sys:String>
+    <sys:String x:Key="Setup.Details.Version.AnalyzeLog.Title">日誌分析</sys:String>
+    <sys:String x:Key="Setup.Details.Version.AnalyzeLog.None">最近一次日誌中沒有找到已知的錯誤特徵。&#xA;&#xA;如果遊戲仍無法啟動，可以：&#xA;· 用模組頁的「檢查模組」排查衝突&#xA;· 把日誌提交到專案儲存庫的 Issues</sys:String>
+    <sys:String x:Key="Setup.Details.Version.AnalyzeLog.Result">可能的原因：{0}&#xA;&#xA;建議：{1}&#xA;&#xA;相關日誌：&#xA;{2}</sys:String>
     <sys:String x:Key="Setup.Details.Update.Title">檢查更新</sys:String>
     <sys:String x:Key="Setup.Details.Update.Desc">從專案的 GitHub 儲存庫取得最新版本資訊。更新為手動下載，不會自動取代目前程式。</sys:String>
     <sys:String x:Key="Setup.Details.Update.Check">檢查更新</sys:String>
     <sys:String x:Key="Setup.Details.Update.OpenReleases">前往下載</sys:String>
     <sys:String x:Key="Setup.Details.Update.Checking">正在檢查…</sys:String>
     <sys:String x:Key="Setup.Details.Update.Latest">已是最新版本</sys:String>
+    <sys:String x:Key="Setup.Details.Update.LocalNewer">目前為本機組建 {0}，線上最新發佈版為 {1}（本機較新）</sys:String>
     <sys:String x:Key="Setup.Details.Update.Failed">檢查失敗，請檢查網路後重試</sys:String>
     <sys:String x:Key="Setup.Details.Update.Available">發現新版本 {0}</sys:String>
     <sys:String x:Key="Setup.Details.Update.Apply">立即更新</sys:String>
@@ -3656,4 +3664,8 @@
     <sys:String x:Key="Tools.MemoryOptimize.Auto.Minutes">{0} 分鐘</sys:String>
     <sys:String x:Key="Tools.MemoryOptimize.Auto.LastClean">上次自動清理：{0}</sys:String>
     <sys:String x:Key="Tools.MemoryOptimize.Auto.NeverCleaned">尚未觸發過自動清理。條件滿足且使用者閒置時會自動執行。</sys:String>
+    <sys:String x:Key="Tools.MemoryOptimize.Auto.CleanNow">立即清理一次</sys:String>
+    <sys:String x:Key="Download.Advice.Next">安裝完成，可在主畫面選擇該版本點擊「啟動」</sys:String>
+    <sys:String x:Key="Download.Advice.Retry">建議：檢查網路後重試，或到「設定 → 遊戲 → 下載來源」切換其他來源</sys:String>
+    <sys:String x:Key="Download.Advice.LogHint">可能原因：{0}\n建議：{1}</sys:String>
 </ResourceDictionary>

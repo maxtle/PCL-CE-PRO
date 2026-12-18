@@ -21,10 +21,22 @@ public static partial class DownloadUi
         switch (loader.State)
         {
             case LoadState.Finished:
-                HintService.Show(Hints.Success($"{loader.name}{Lang.Text("Common.Status.Success")}"));
+                // A1：成功提示里直接告诉用户下一步做什么
+                HintService.Show(Hints.Success(
+                    $"{loader.name}{Lang.Text("Common.Status.Success")}\n{Lang.Text("Download.Advice.Next")}"));
                 break;
             case LoadState.Failed:
-                HintService.Show(Hints.Error($"{loader.name}{Lang.Text("Common.Status.Failure")}{loader.Error.Message}"));
+                // A2：失败提示附带一条可操作建议，并把命中的日志特征写进日志便于排查
+                var advice = LogAnalyzer.AnalyzeLatest();
+                var suggestion = advice is null
+                    ? Lang.Text("Download.Advice.Retry")
+                    : Lang.Text("Download.Advice.LogHint", advice.Cause, advice.Advice);
+
+                if (advice is not null)
+                    Common.Log($"[Download] 失败诊断：{advice.Cause} → {advice.Advice}");
+
+                HintService.Show(Hints.Error(
+                    $"{loader.name}{Lang.Text("Common.Status.Failure")}{loader.Error.Message}\n{suggestion}"));
                 break;
             case LoadState.Aborted:
                 HintService.Show(Hints.Info($"{loader.name}{Lang.Text("Common.Status.Cancelled")}"));

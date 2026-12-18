@@ -301,4 +301,30 @@ public partial class PageToolsMemoryOptimize : IPageView
 
     #endregion
 
+    /// <summary>
+    ///     立即按当前配置执行一次清理，便于验证智能清理是否生效。
+    /// </summary>
+    private async void BtnCleanNow_Click(object sender, MouseButtonEventArgs e)
+    {
+        BtnCleanNow.IsEnabled = false;
+        LabAutoStatus.Text = Lang.Text("Tools.MemoryOptimize.Optimizing");
+        try
+        {
+            var result = await Task.Run(MemoryInterop.OptimizeAllProcesses);
+            RefreshMemoryInfo();
+            LabAutoStatus.Text = Lang.Text("Tools.MemoryOptimize.Auto.CleanNowDone",
+                FormatBytes(result.FreedBytes));
+            Common.Log($"[AutoMemoryClean] 手动触发一次清理，释放约 {FormatBytes(result.FreedBytes)}");
+        }
+        catch (Exception ex)
+        {
+            Common.Log(ex, "[AutoMemoryClean] 手动清理失败");
+            LabAutoStatus.Text = Lang.Text("Tools.MemoryOptimize.Failed");
+        }
+        finally
+        {
+            BtnCleanNow.IsEnabled = true;
+        }
+    }
+
 }

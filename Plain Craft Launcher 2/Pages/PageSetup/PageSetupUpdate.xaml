@@ -10,7 +10,8 @@
     <local:MyScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" x:Name="PanBack">
         <StackPanel x:Name="PanMain" Margin="25,25,25,10">
             <local:MyCard x:Name="CardVersion" Margin="0,0,0,15" Title="{loc:Loc Setup.Details.Version.Title}">
-                <Grid Margin="25,40,25,20">
+                <StackPanel Margin="25,40,25,20">
+                <Grid Margin="0">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" MinWidth="110" />
                         <ColumnDefinition Width="25" />
@@ -28,47 +29,59 @@
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-                    <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Top" Margin="0,0,0,10"
+                    <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Top" Margin="0,0,0,10" Opacity="0.72"
                                Text="{loc:Loc Setup.Details.Version.Name}" />
-                    <TextBlock Grid.Row="0" Grid.Column="2" x:Name="LabVersionName" VerticalAlignment="Top" Margin="0,0,0,10"
+                    <TextBlock Grid.Row="0" Grid.Column="2" x:Name="LabVersionName" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Top" Margin="0,0,0,10"
                                TextWrapping="Wrap" />
-                    <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Top" Margin="0,0,0,10"
+                    <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Top" Margin="0,0,0,10" Opacity="0.72"
                                Text="{loc:Loc Setup.Details.Version.Code}" />
-                    <TextBlock Grid.Row="1" Grid.Column="2" x:Name="LabVersionCode" VerticalAlignment="Top" Margin="0,0,0,10"
+                    <TextBlock Grid.Row="1" Grid.Column="2" x:Name="LabVersionCode" FontWeight="SemiBold" VerticalAlignment="Top" Margin="0,0,0,10"
                                TextWrapping="Wrap" />
-                    <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Top" Margin="0,0,0,10"
+                    <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Top" Margin="0,0,0,10" Opacity="0.72"
                                Text="{loc:Loc Setup.Details.Version.Branch}" />
-                    <TextBlock Grid.Row="2" Grid.Column="2" x:Name="LabVersionBranch" VerticalAlignment="Top" Margin="0,0,0,10"
+                    <TextBlock Grid.Row="2" Grid.Column="2" x:Name="LabVersionBranch" FontWeight="SemiBold" VerticalAlignment="Top" Margin="0,0,0,10"
                                TextWrapping="Wrap" />
-                    <TextBlock Grid.Row="3" Grid.Column="0" VerticalAlignment="Top" Margin="0,0,0,10"
+                    <TextBlock Grid.Row="3" Grid.Column="0" VerticalAlignment="Top" Margin="0,0,0,10" Opacity="0.72"
                                Text="{loc:Loc Setup.Details.Version.DotNet}" />
-                    <TextBlock Grid.Row="3" Grid.Column="2" x:Name="LabDotNetVersion" VerticalAlignment="Top" Margin="0,0,0,10"
+                    <TextBlock Grid.Row="3" Grid.Column="2" x:Name="LabDotNetVersion" FontWeight="SemiBold" VerticalAlignment="Top" Margin="0,0,0,10"
                                TextWrapping="Wrap" />
-                    <TextBlock Grid.Row="4" Grid.Column="0" VerticalAlignment="Top" Margin="0,0,0,10"
+                    <TextBlock Grid.Row="4" Grid.Column="0" VerticalAlignment="Top" Margin="0,0,0,10" Opacity="0.72"
                                Text="{loc:Loc Setup.Details.Version.Os}" />
-                    <TextBlock Grid.Row="4" Grid.Column="2" x:Name="LabOsVersion" VerticalAlignment="Top" Margin="0,0,0,10"
+                    <TextBlock Grid.Row="4" Grid.Column="2" x:Name="LabOsVersion" FontWeight="SemiBold" VerticalAlignment="Top" Margin="0,0,0,10"
                                TextWrapping="Wrap" />
-                    <TextBlock Grid.Row="5" Grid.Column="0" VerticalAlignment="Top" Margin="0,0,0,10"
+                    <TextBlock Grid.Row="5" Grid.Column="0" VerticalAlignment="Top" Margin="0,0,0,10" Opacity="0.72"
                                Text="{loc:Loc Setup.Details.Version.Arch}" />
-                    <TextBlock Grid.Row="5" Grid.Column="2" x:Name="LabArchitecture" VerticalAlignment="Top" Margin="0,0,0,10"
+                    <TextBlock Grid.Row="5" Grid.Column="2" x:Name="LabArchitecture" FontWeight="SemiBold" VerticalAlignment="Top" Margin="0,0,0,10"
                                TextWrapping="Wrap" />
-                    <TextBlock Grid.Row="6" Grid.Column="0" VerticalAlignment="Top" Margin="0,0,0,10"
+                    <TextBlock Grid.Row="6" Grid.Column="0" VerticalAlignment="Top" Margin="0,0,0,10" Opacity="0.72"
                                Text="{loc:Loc Setup.Details.Version.Dpi}" />
-                    <TextBlock Grid.Row="6" Grid.Column="2" x:Name="LabScreenDpi" VerticalAlignment="Top" Margin="0,0,0,10"
+                    <TextBlock Grid.Row="6" Grid.Column="2" x:Name="LabScreenDpi" FontWeight="SemiBold" VerticalAlignment="Top" Margin="0,0,0,10"
                                TextWrapping="Wrap" />
-                    <TextBlock Grid.Row="7" Grid.Column="0" VerticalAlignment="Top" Margin="0,0,0,10"
+                    <TextBlock Grid.Row="7" Grid.Column="0" VerticalAlignment="Top" Margin="0,0,0,10" Opacity="0.72"
                                Text="{loc:Loc Setup.Details.Version.ExePath}" />
-                    <TextBlock Grid.Row="7" Grid.Column="2" x:Name="LabExePath" VerticalAlignment="Top" Margin="0,0,0,10"
+                    <TextBlock Grid.Row="7" Grid.Column="2" x:Name="LabExePath" FontWeight="SemiBold" FontFamily="Consolas" VerticalAlignment="Top" Margin="0,0,0,10"
                                TextWrapping="Wrap" />
-                    <TextBlock Grid.Row="8" Grid.Column="0" VerticalAlignment="Top" Margin="0,0,0,10"
+                    <TextBlock Grid.Row="8" Grid.Column="0" VerticalAlignment="Top" Margin="0,0,0,10" Opacity="0.72"
                                Text="{loc:Loc Setup.Details.Version.DataPath}" />
-                    <TextBlock Grid.Row="8" Grid.Column="2" x:Name="LabDataPath" VerticalAlignment="Top" Margin="0,0,0,10"
+                    <TextBlock Grid.Row="8" Grid.Column="2" x:Name="LabDataPath" FontWeight="SemiBold" FontFamily="Consolas" VerticalAlignment="Top" Margin="0,0,0,10"
                                TextWrapping="Wrap" />
-                    <TextBlock Grid.Row="9" Grid.Column="0" VerticalAlignment="Top"
+                    <TextBlock Grid.Row="9" Grid.Column="0" VerticalAlignment="Top" Opacity="0.72"
                                Text="{loc:Loc Setup.Details.Version.StartupCount}" />
-                    <TextBlock Grid.Row="9" Grid.Column="2" x:Name="LabStartupCount" VerticalAlignment="Top"
+                    <TextBlock Grid.Row="9" Grid.Column="2" x:Name="LabStartupCount" FontWeight="SemiBold" VerticalAlignment="Top"
                                TextWrapping="Wrap" />
                 </Grid>
+                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                        <local:MyButton x:Name="BtnCopyEnv" MinWidth="120" Height="32" Padding="13,0"
+                                        Text="{loc:Loc Setup.Details.Version.Copy}"
+                                        Click="BtnCopyEnv_Click" />
+                        <local:MyButton x:Name="BtnAnalyzeLog" MinWidth="130" Height="32" Padding="13,0"
+                                        Margin="10,0,0,0"
+                                        Text="{loc:Loc Setup.Details.Version.AnalyzeLog}"
+                                        Click="BtnAnalyzeLog_Click" />
+                        <TextBlock x:Name="LabCopyResult" VerticalAlignment="Center" Margin="15,0,0,0"
+                                   Opacity="0.75" TextWrapping="Wrap" />
+                    </StackPanel>
+                </StackPanel>
             </local:MyCard>
             <local:MyCard x:Name="CardUpdate" Margin="0,0,0,15" Title="{loc:Loc Setup.Details.Update.Title}">
                 <StackPanel Margin="25,40,25,20">

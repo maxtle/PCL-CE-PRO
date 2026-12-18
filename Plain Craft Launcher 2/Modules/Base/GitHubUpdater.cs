@@ -25,7 +25,7 @@ public static partial class GitHubUpdater
     /// <summary>
     ///     当前构建对应的 Release 标签。每次发版需同步修改此处，用于判断是否已是最新。
     /// </summary>
-    public const string CurrentTag = "v2.001.99";
+    public const string CurrentTag = "v2.002.85";
 
     /// <summary>一次检查的结果。</summary>
     /// <param name="HasUpdate">是否存在比当前更新的版本。</param>
@@ -36,6 +36,7 @@ public static partial class GitHubUpdater
     /// <param name="AssetSizeMb">安装包大小（MB），未知为 null。</param>
     public sealed record UpdateInfo(
         bool HasUpdate,
+        bool LocalIsNewer,
         string LatestTag,
         string HtmlUrl,
         string Body,
@@ -58,13 +59,17 @@ public static partial class GitHubUpdater
                 return null;
 
             var tag = release.TagName!;
-            var hasUpdate = CompareVersion(ParseTag(tag), ParseTag(CurrentTag)) > 0;
+            var cmp = CompareVersion(ParseTag(tag), ParseTag(CurrentTag));
+            var hasUpdate = cmp > 0;
+            // 本地版本高于线上发布版：常见于本地迭代但尚未发布的构建
+            var localIsNewer = cmp < 0;
 
             var asset = release.Assets?.FirstOrDefault(a =>
                 a.Name is not null && a.Name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase));
 
             return new UpdateInfo(
                 hasUpdate,
+                localIsNewer,
                 tag,
                 string.IsNullOrWhiteSpace(release.HtmlUrl)
                     ? $"{AllReleasesPage}/tag/{tag}"

@@ -1,10 +1,13 @@
+﻿using System.IO;
+using System.IO.Compression;
 using System.Text;
 
 namespace PCL;
 
 /// <summary>
-///     本地模组冲突检查：前置缺失、版本不兼容、重复同类、模组主动声明的冲突。
-///     完全复用 <see cref="LocalCompFile" /> 已解析好的元数据，不重新读取 jar 内容。
+///     本地模组冲突检查：前置缺失、版本不兼容、重复同类、模组主动声明的冲突，
+///     以及「同名类冲突」（需要读取 jar 条目列表，属于唯一会触碰 jar 的检查项）。
+///     除同名类检测外，其余均复用 <see cref="LocalCompFile" /> 已解析好的元数据。
 /// </summary>
 public static class ModConflictChecker
 {
@@ -129,6 +132,9 @@ public static class ModConflictChecker
             }
         }
 
+        // 5. 同名类冲突：两个模组提供相同的 class，运行时必然互相覆盖
+        issues.AddRange(CheckDuplicateClasses(active));
+
         return issues;
     }
 
@@ -154,4 +160,81 @@ public static class ModConflictChecker
         builder.Append("\n\n结果仅供参考，部分模组自身标注的信息可能有误。");
         return builder.ToString();
     }
+    /// <summary>
+    ///     检测同名类冲突。
+    /// </summary>
+    /// <remarks>
+    ///     原理：多个模组若在 jar 里提供了相同路径的 .class，类加载器只会加载其中一个，
+    ///     另一个的代码永远不会生效，表现为「某个模组装了但没效果」或直接崩溃。
+    ///     这是模组冲突的技术根因之一，且可以完全静态判断，不需要启动游戏。
+    ///     为抑制噪音（大量模组会各自 shade 公共库），只报告重复类达到阈值的模组对。
+    /// </remarks>
+    private static IEnumerable<Issue> CheckDuplicateClasses(IReadOnlyList<LocalComp.LocalCompFile> mods)
+    {
+        const int minDuplicatesToReport = 5;
+
+        // 类路径 -> 首次提供它的模组（每个模组最多记一次，避免同一 jar 内重复计数）
+        var owners = new Dictionary<string, HashSet<LocalComp.LocalCompFile>>(StringComparer.Ordinal);
+
+        foreach (var mod in mods)
+        {
+            try
+            {
+                using var zip = ZipFile.OpenRead(mod.path);
+                foreach (var entry in zip.Entries)
+                {
+                    var name = entry.FullName;
+                    if (name.Length == 0) continue;
+                    if (!name.EndsWith(".class", StringComparison.OrdinalIgnoreCase)) continue;
+                    if (name.StartsWith("META-INF/", StringComparison.OrdinalIgnoreCase)) continue;
+
+                    if (!owners.TryGetValue(name, out var set))
+                        owners[name] = set = [];
+
+                    // 已记录两个来源就够了，不再累加以控制内存
+                    if (set.Count < 2)
+                        set.Add(mod);
+                }
+            }
+            catch
+            {
+                // 单个 jar 读取失败（损坏、被占用）不影响其余模组的检测
+            }
+        }
+
+        // 汇总「模组对 -> 重复类列表」
+        var pairs = new Dictionary<(LocalComp.LocalCompFile A, LocalComp.LocalCompFile B), List<string>>();
+        foreach (var (className, set) in owners)
+        {
+            if (set.Count < 2) continue;
+
+            var list = set.ToList();
+            for (var i = 0; i < list.Count; i++)
+            for (var j = i + 1; j < list.Count; j++)
+            {
+                var key = (list[i], list[j]);
+                if (!pairs.TryGetValue(key, out var names))
+                    pairs[key] = names = [];
+                names.Add(className);
+            }
+        }
+
+        foreach (var ((a, b), classes) in pairs.Where(pair => pair.Value.Count >= minDuplicatesToReport))
+        {
+            var sample = classes[0].Replace('/', '.');
+            if (sample.EndsWith(".class", StringComparison.OrdinalIgnoreCase))
+                sample = sample[..^6];
+
+            var modA = string.IsNullOrWhiteSpace(a.ModId) ? Path.GetFileName(a.path) : a.ModId!;
+            var modB = string.IsNullOrWhiteSpace(b.ModId) ? Path.GetFileName(b.path) : b.ModId!;
+
+            yield return new Issue(
+                "同名类冲突",
+                modA,
+                $"{modA} 与 {modB} 提供了 {classes.Count} 个相同的类（例如 {sample}），" +
+                "同时安装会互相覆盖，建议只保留其中一个",
+                Path.GetFileName(a.path));
+        }
+    }
+
 }

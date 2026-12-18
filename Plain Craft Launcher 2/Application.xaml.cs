@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -74,7 +74,9 @@ public partial class Application
             // 设置初始窗口
             if (Config.Preference.ShowStartupLogo)
             {
-                Launcher.frmStart = new SplashScreen(@"Images\icon.ico");
+                // 启动闪屏用单张 PNG 而非 ico：
+                // ico 内含多个尺寸帧，SplashScreen 只取第一帧，若第一帧是 16x16 就会显示极小。
+                Launcher.frmStart = new SplashScreen(@"Images\icon.png");
                 Launcher.frmStart.Show(false, true);
             }
 

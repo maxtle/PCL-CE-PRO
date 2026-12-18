@@ -1,4 +1,4 @@
-using PCL.Core.App;
+﻿using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.Utils;
 using PCL.Network;
@@ -12,6 +12,11 @@ public static partial class GameDownload
     /// <summary>
     ///     下载文件（而非获取版本列表）的时候，是否优先使用官方源。
     /// </summary>
+    /// <remarks>
+    ///     PCL-CE PRO：自动模式（值为 1）使用后台测速结果（见 DownloadSources.ProbeAsync），
+    ///     默认镜像优先；只有实测官方源明显更快时才切到官方。
+    ///     需要强制官方源时在设置里显式选择（值为 2）。
+    /// </remarks>
     public static bool DlSourcePreferMojang =>
         Config.Download.FileSource == 2
         || (Config.Download.FileSource == 1 && DownloadSources.PreferMojang);
@@ -19,6 +24,7 @@ public static partial class GameDownload
     /// <summary>
     ///     获取版本列表（而非下载文件）的时候，是否优先使用官方源。
     /// </summary>
+    /// <remarks>同上：自动模式使用测速结果。</remarks>
     public static bool DlVersionListPreferMojang =>
         Config.Download.VersionListSource == 2
         || (Config.Download.VersionListSource == 1 && DownloadSources.PreferMojang);
